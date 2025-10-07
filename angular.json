@@ -30,6 +30,7 @@
               }
             ],
             "styles": [
+              "src/theme.scss",
               "src/styles.scss"
             ]
           },
@@ -88,11 +89,16 @@
               }
             ],
             "styles": [
+
+              "src/theme.scss",
               "src/styles.scss"
             ]
           }
         }
       }
     }
+  },
+  "cli": {
+    "analytics": false
   }
 }

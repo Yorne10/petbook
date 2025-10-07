@@ -1,0 +1,18 @@
+<div class="grid">
+<mat-card class="pb-card">
+<h2 class="pb-title">Dueños</h2>
+<p>{{ (owners$|async)?.length || 0 }} registrados</p>
+</mat-card>
+<mat-card class="pb-card">
+<h2 class="pb-title">Mascotas</h2>
+<p>{{ (pets$|async)?.length || 0 }} registradas</p>
+</mat-card>
+<mat-card class="pb-card">
+<h2 class="pb-title">Citas</h2>
+<p>{{ (appts$|async)?.length || 0 }} totales</p>
+</mat-card>
+<mat-card class="pb-card">
+<h2 class="pb-title">Expedientes</h2>
+<p>{{ (records$|async)?.length || 0 }} entradas</p>
+</mat-card>
+</div>

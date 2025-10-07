@@ -1,0 +1,36 @@
+<h2 class="pb-title">Nueva cita</h2>
+<form [formGroup]="form" (ngSubmit)="save()" class="form">
+
+  <mat-form-field appearance="outline">
+    <mat-label>Dueño</mat-label>
+    <mat-select formControlName="ownerId">
+      <mat-option *ngFor="let o of (data.owners$ | async) || []" [value]="o.id">
+        {{ o.fullName }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Mascota</mat-label>
+    <mat-select formControlName="petId">
+      <mat-option *ngFor="let p of (data.pets$ | async) || []" [value]="p.id">
+        {{ p.name }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Motivo</mat-label>
+    <input matInput formControlName="reason" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Fecha y hora</mat-label>
+    <input matInput type="datetime-local" formControlName="start" />
+  </mat-form-field>
+
+  <div class="actions">
+    <button mat-raised-button color="primary">Guardar</button>
+    <a mat-button routerLink="/appointments">Cancelar</a>
+  </div>
+</form>

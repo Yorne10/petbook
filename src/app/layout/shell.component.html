@@ -1,0 +1,31 @@
+<!-- src/app/layout/shell.component.html -->
+<mat-sidenav-container class="container">
+  <mat-sidenav mode="side" [(opened)]="opened" class="sidenav">
+    <div class="brand">
+      <mat-icon>pets</mat-icon>
+      <span>Petbook</span>
+    </div>
+    <mat-nav-list>
+      <a mat-list-item routerLink="/dashboard" routerLinkActive="active"><mat-icon>dashboard</mat-icon> Dashboard</a>
+      <a mat-list-item routerLink="/owners" routerLinkActive="active"><mat-icon>person</mat-icon> Dueños</a>
+      <a mat-list-item routerLink="/pets" routerLinkActive="active"><mat-icon>pets</mat-icon> Mascotas</a>
+      <a mat-list-item routerLink="/appointments" routerLinkActive="active"><mat-icon>event</mat-icon> Citas</a>
+      <a mat-list-item routerLink="/records" routerLinkActive="active"><mat-icon>folder_open</mat-icon> Expedientes</a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar color="primary" class="topbar">
+      <button mat-icon-button (click)="opened = !opened"><mat-icon>menu</mat-icon></button>
+      <span class="title">Petbook</span>
+      <span class="spacer"></span>
+      <button mat-stroked-button class="pb-primary" (click)="logout()">
+        <mat-icon>logout</mat-icon> Salir
+      </button>
+    </mat-toolbar>
+
+    <main class="content">
+      <router-outlet></router-outlet>
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

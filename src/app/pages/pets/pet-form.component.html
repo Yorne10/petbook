@@ -1,0 +1,37 @@
+<h2 class="pb-title">{{ id ? 'Editar mascota' : 'Nueva mascota' }}</h2>
+<form [formGroup]="form" (ngSubmit)="save()" class="form">
+<mat-form-field appearance="outline"><mat-label>Nombre</mat-label>
+<input matInput formControlName="name" />
+</mat-form-field>
+<mat-form-field appearance="outline"><mat-label>Especie</mat-label>
+<mat-select formControlName="species">
+<mat-option *ngFor="let s of species" [value]="s">{{s}}</mat-option>
+</mat-select>
+</mat-form-field>
+<mat-form-field appearance="outline"><mat-label>Raza</mat-label>
+<input matInput formControlName="breed" />
+</mat-form-field>
+<mat-form-field appearance="outline"><mat-label>Sexo</mat-label>
+<mat-select formControlName="sex">
+<mat-option value="M">Macho</mat-option>
+<mat-option value="H">Hembra</mat-option>
+</mat-select>
+</mat-form-field>
+<mat-form-field appearance="outline"><mat-label>Fecha de nacimiento</mat-label>
+<input matInput formControlName="birthDate" type="date" />
+</mat-form-field>
+<mat-form-field appearance="outline"><mat-label>Dueño</mat-label>
+<mat-select formControlName="ownerId">
+<mat-option *ngFor="let o of (data.owners$.value)" [value]="o.id">{{o.fullName}}</mat-option>
+</mat-select>
+</mat-form-field>
+<mat-form-field appearance="outline" class="full"><mat-label>Notas</mat-label>
+<input matInput formControlName="notes" />
+</mat-form-field>
+
+
+<div class="actions">
+<button mat-raised-button color="primary">Guardar</button>
+<a mat-button routerLink="/pets">Cancelar</a>
+</div>
+</form>

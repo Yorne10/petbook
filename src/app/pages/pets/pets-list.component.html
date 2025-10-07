@@ -1,0 +1,29 @@
+<div class="header">
+<h2 class="pb-title">Mascotas</h2>
+<a mat-raised-button color="primary" routerLink="/pets/new"><mat-icon>add</mat-icon> Nueva mascota</a>
+</div>
+
+
+<table mat-table [dataSource]="(pets$ | async) || []" class="mat-elevation-z1">
+<ng-container matColumnDef="name">
+<th mat-header-cell *matHeaderCellDef>Nombre</th>
+<td mat-cell *matCellDef="let p">{{p.name}}</td>
+</ng-container>
+<ng-container matColumnDef="species">
+<th mat-header-cell *matHeaderCellDef>Especie</th>
+<td mat-cell *matCellDef="let p">{{p.species}}</td>
+</ng-container>
+<ng-container matColumnDef="owner">
+<th mat-header-cell *matHeaderCellDef>Dueño</th>
+<td mat-cell *matCellDef="let p">{{ ownerName(p.ownerId) }}</td>
+</ng-container>
+<ng-container matColumnDef="actions">
+<th mat-header-cell *matHeaderCellDef></th>
+<td mat-cell *matCellDef="let p">
+<a mat-button [routerLink]="['/pets', p.id, 'edit']">Editar</a>
+<button mat-button color="warn" (click)="remove(p.id)">Eliminar</button>
+</td>
+</ng-container>
+<tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+<tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+</table>

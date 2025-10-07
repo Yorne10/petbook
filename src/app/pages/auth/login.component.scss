@@ -1,0 +1,24 @@
+.login-wrap{
+  min-height: calc(100vh - 64px); /* bajo la toolbar */
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--pb-bg);
+}
+
+.login-card{
+  width: 100%;
+  max-width: 480px;
+  box-sizing: border-box; /* evita overflow por padding */
+}
+
+.subtitle{ margin: 0 0 8px; color: var(--pb-muted); }
+
+.login-form{
+  display: grid;
+  gap: 12px;
+}
+
+mat-form-field{ width: 100%; }
+
+.btn-full{ width: 100%; }

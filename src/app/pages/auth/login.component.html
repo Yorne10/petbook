@@ -1,0 +1,20 @@
+<div class="login-wrap">
+  <mat-card class="login-card pb-card">
+    <h2 class="pb-title">Petbook</h2>
+    <p class="subtitle">Inicia sesión para continuar</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="login-form">
+      <mat-form-field appearance="outline">
+        <mat-label>Usuario</mat-label>
+        <input matInput formControlName="user" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Contraseña</mat-label>
+        <input matInput type="password" formControlName="pass" />
+      </mat-form-field>
+
+      <button mat-raised-button color="primary" class="btn-full">Entrar</button>
+    </form>
+  </mat-card>
+</div>
